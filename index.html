@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>History + Canvas + Worker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="nav">
+      <button id="btnBack" class="btn">Назад</button>
+      <button id="btnForward" class="btn">Вперед</button>
+    </div>
+
+    <div class="links">
+      <a href="page1.html" data-spa-link>Страница 1</a>
+      <a href="page2.html" data-spa-link>Страница 2</a>
+      <a href="index.html" data-spa-link>Главная</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1) Навигация</h2>
+      <p>
+        Переходите по ссылкам сверху
+      </p>
+
+      <div class="status">
+        <div><b>Текущий маршрут:</b> <span id="routeLabel">/</span></div>
+        <div id="msg" class="msg"></div>
+      </div>
+
+      <div id="view" class="view">
+        <h3>Главная</h3>
+        <p>Это главная страница. Выше — ссылки на другие страницы.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2) Графика и анимация</h2>
+      <div class="row">
+        <button id="toggleAnim" class="btn">Пауза</button>
+        <label class="row">
+          <span>Скорость:</span>
+          <input id="speed" type="range" min="0.2" max="3" step="0.1" value="1" />
+          <span id="speedLabel">1.0×</span>
+        </label>
+      </div>
+
+      <canvas id="c" width="720" height="360"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>3) Web Worker</h2>
+
+      <div class="row wrap">
+        <label class="field">
+          <span>Нагрузка</span>
+          <input id="iters" type="number" min="1000000" step="1000000" value="20000000" />
+        </label>
+
+        <label class="field">
+          <span>Режим</span>
+          <select id="mode">
+            <option value="pi">Оценка π (Монте-Карло)</option>
+            <option value="primes">Подсчёт простых до N</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>N (для простых)</span>
+          <input id="nPrimes" type="number" min="10000" step="10000" value="500000" />
+        </label>
+
+        <div class="row">
+          <button id="runWorker" class="btn primary">Запустить</button>
+          <button id="stopWorker" class="btn">Остановить</button>
+        </div>
+      </div>
+
+      <div class="status">
+        <div><b>Статус:</b> <span id="workerStatus">не запущен</span></div>
+        <div><b>Прогресс:</b> <span id="workerProgress">0%</span></div>
+        <div><b>Результат:</b> <span id="workerResult">—</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

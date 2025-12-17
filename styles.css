@@ -1,0 +1,156 @@
+* { box-sizing: border-box; }
+
+:root{
+  --maxw: 1100px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: #0f1115;
+  color: #eaeef6;
+}
+
+a { color: #9bdcff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.bar {
+  padding: 14px 16px;
+  border-bottom: 1px solid #252b36;
+  background: #121622;
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav,
+.links {
+  width: 100%;
+  max-width: var(--maxw);
+
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hint { opacity: .8; font-size: 14px; }
+
+.grid {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 20px;
+
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  background: #141a26;
+  border: 1px solid #252b36;
+  border-radius: 14px;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.view {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #252b36;
+  background: #0f1420;
+  width: 100%;
+}
+
+.btn {
+  border: 1px solid #2b3342;
+  background: #1a2233;
+  color: #eaeef6;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn:hover { background: #1e2840; }
+
+.btn.primary {
+  border-color: #3a6cff;
+  background: #2441a8;
+}
+.btn.primary:hover { background: #2b4bc2; }
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center; 
+  flex-wrap: wrap;
+}
+
+.wrap { flex-wrap: wrap; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+
+  text-align: left;
+  align-items: stretch;
+}
+
+.field input,
+.field select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #2b3342;
+  background: #0f1420;
+  color: #eaeef6;
+}
+
+.status {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+  opacity: .95;
+  width: 100%;
+}
+
+.msg {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px dashed #2b3342;
+  min-height: 20px;
+  width: 100%;
+}
+
+.small { opacity: .85; font-size: 14px; }
+
+canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid #252b36;
+  background: #0b0f18;
+
+  display: block;
+  margin: 12px auto; 
+}
